@@ -1,0 +1,4 @@
+Acme Warranty Policy
+All Acme filters carry a 2-year warranty against manufacturing defects.
+The warranty does not cover damage from incorrect installation or from using non-Acme cartridges.
+To make a claim, contact support with your receipt and serial number.
