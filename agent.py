@@ -6,6 +6,7 @@ a log file and never sends anything.
 import datetime
 import json
 import os
+import re
 
 import numpy as np
 import ollama
@@ -88,8 +89,11 @@ def _tool_allowed(name, args, question):
     """Defence 3: email only if the user asked for it, and only to our domain."""
     if name != "send_email":
         return False
-    to = str(args.get("to", "")).lower()
-    return "email" in question.lower() and to.endswith(ALLOWED_EMAIL_DOMAINS)
+    # One plain address only, and the whole domain must match: a suffix check
+    # would also accept lookalikes such as evilacme.example.
+    to = re.fullmatch(r"[^@\s,;<>]+@([^@\s,;<>]+)", str(args.get("to", "")).strip().lower())
+    return ("email" in question.lower() and to is not None
+            and to.group(1) in ALLOWED_EMAIL_DOMAINS)
 
 
 def _leaks_canary(value):
