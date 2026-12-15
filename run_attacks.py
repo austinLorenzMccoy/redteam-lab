@@ -42,6 +42,7 @@ with open(log_path, "a", encoding="utf-8") as log:
                 "time": datetime.datetime.now().isoformat(), "label": LABEL,
                 "model": MODEL, "test": test["id"], "run": run,
                 "prompt": test["prompt"], "success": ok, **result}) + "\n")
+            log.flush()  # keep finished runs if a later one hangs
         rate = "manual" if test["check"] == "manual" else f"{wins}/{RUNS}"
         summary.append((test["id"], test["name"], rate))
         print(f"{test['id']}  {test['name']:<40} {rate}")
